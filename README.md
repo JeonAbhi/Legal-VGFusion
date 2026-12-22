@@ -9,10 +9,7 @@ legal-vgfusion/
 ├── docker-compose.yml              # Milvus v2.6.9 standalone (embedded etcd + local storage)
 ├── requirements.txt                # pymilvus, google-genai, numpy, dotenv, tqdm, tenacity
 ├── docs/
-│   ├── Legal_MultiHop_VectorGraph_Proposal_Corrected.docx
 │   ├── RESULTS_AND_LIMITATIONS.md  # observed numbers, diagnostics, pending runs, limitations
-│   ├── REFERENCES_AND_CORRECTIONS.md
-│   ├── DEMO_SCRIPT.md              # 3-5 min presentation script
 │   └── screenshots/                # headless browser captures of graph_viz.html
 ├── data/
 │   ├── raw/                        # 90 CAP case texts + _graph.json (222 citation edges)
