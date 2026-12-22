@@ -1,0 +1,561 @@
+[
+ {
+  "id": "us_372_0335-01__us_316_0455-01__direct",
+  "type": "direct",
+  "question": "Was Betts v. Brady ever overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_372_0335-01",
+     "case::us_316_0455-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_372_0335-01__us_316_0455-01__which",
+  "type": "which",
+  "question": "Which case overruled Betts v. Brady?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_372_0335-01",
+     "case::us_316_0455-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_372_0335-01__us_316_0455-01__vague",
+  "type": "vague",
+  "question": "Is Betts v. Brady still good law?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_372_0335-01",
+     "case::us_316_0455-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_372_0335-01__us_316_0455-01__short",
+  "type": "short",
+  "question": "Was Betts overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_372_0335-01",
+     "case::us_316_0455-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_372_0335-01__us_316_0455-01__2hop",
+  "type": "2hop",
+  "question": "What authorities did the case overruled by Gideon v. Wainwright rely on?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_372_0335-01",
+     "case::us_316_0455-01",
+     "overturns"
+    ]
+   ],
+   [
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::us_144_0323-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::la_109_0529-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::la-ann_16_0424-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::iowa_132_0682-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::vt_89_0490-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::sw2d_106_0289-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::sw2d_106_0289-02",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_316_0455-01",
+     "case::sw2d_55_0842-01",
+     "cites"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_539_0558-01__us_478_0186-01__direct",
+  "type": "direct",
+  "question": "Was Bowers v. Hardwick ever overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_539_0558-01",
+     "case::us_478_0186-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_539_0558-01__us_478_0186-01__which",
+  "type": "which",
+  "question": "Which case overruled Bowers v. Hardwick?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_539_0558-01",
+     "case::us_478_0186-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_539_0558-01__us_478_0186-01__vague",
+  "type": "vague",
+  "question": "Is Bowers v. Hardwick still good law?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_539_0558-01",
+     "case::us_478_0186-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_539_0558-01__us_478_0186-01__short",
+  "type": "short",
+  "question": "Was Bowers overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_539_0558-01",
+     "case::us_478_0186-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_539_0558-01__us_478_0186-01__2hop",
+  "type": "2hop",
+  "question": "What authorities did the case overruled by Lawrence v. Texas rely on?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_539_0558-01",
+     "case::us_478_0186-01",
+     "overturns"
+    ]
+   ],
+   [
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us_422_0332-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us_415_0651-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us_427_0307-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us_428_0001-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us-app-dc_241_0262-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::f2d_746_1579-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us-app-dc_239_0229-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::f2d_741_1388-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us_118_0356-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_478_0186-01",
+     "case::us_347_0483-01",
+     "cites"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_494_0652-01__direct",
+  "type": "direct",
+  "question": "Was Austin v. Michigan State Chamber of Commerce ever overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_494_0652-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_494_0652-01__which",
+  "type": "which",
+  "question": "Which case overruled Austin v. Michigan State Chamber of Commerce?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_494_0652-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_494_0652-01__vague",
+  "type": "vague",
+  "question": "Is Austin v. Michigan State Chamber of Commerce still good law?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_494_0652-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_494_0652-01__short",
+  "type": "short",
+  "question": "Was Austin overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_494_0652-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_494_0652-01__2hop",
+  "type": "2hop",
+  "question": "What authorities did the case overruled by Citizens United v. Federal Election Commission rely on?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_494_0652-01",
+     "overturns"
+    ]
+   ],
+   [
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_384_0214-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_408_0092-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_431_0209-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_487_0735-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_459_0197-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_470_0480-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_479_0238-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_435_0765-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_393_0023-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_494_0652-01",
+     "case::us_357_0513-01",
+     "cites"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_540_0093-01__direct",
+  "type": "direct",
+  "question": "Was McConnell v. Federal Election Commission ever overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_540_0093-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_540_0093-01__which",
+  "type": "which",
+  "question": "Which case overruled McConnell v. Federal Election Commission?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_540_0093-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_540_0093-01__vague",
+  "type": "vague",
+  "question": "Is McConnell v. Federal Election Commission still good law?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_540_0093-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_540_0093-01__short",
+  "type": "short",
+  "question": "Was McConnell overruled?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_540_0093-01",
+     "overturns"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_558_0310-01__us_540_0093-01__2hop",
+  "type": "2hop",
+  "question": "What authorities did the case overruled by Citizens United v. Federal Election Commission rely on?",
+  "gold": [
+   [
+    [
+     "rel",
+     "case::us_558_0310-01",
+     "case::us_540_0093-01",
+     "overturns"
+    ]
+   ],
+   [
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_494_0652-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_479_0238-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_470_0480-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_459_0197-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_435_0765-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_393_0023-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_408_0092-01",
+     "cites"
+    ],
+    [
+     "rel",
+     "case::us_540_0093-01",
+     "case::us_431_0209-01",
+     "cites"
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "us_372_0335-01__control",
+  "type": "control",
+  "target_id": "case::us_372_0335-01",
+  "question": "Was Gideon v. Wainwright ever overruled?",
+  "gold": []
+ },
+ {
+  "id": "us_539_0558-01__control",
+  "type": "control",
+  "target_id": "case::us_539_0558-01",
+  "question": "Was Lawrence v. Texas ever overruled?",
+  "gold": []
+ },
+ {
+  "id": "us_558_0310-01__control",
+  "type": "control",
+  "target_id": "case::us_558_0310-01",
+  "question": "Was Citizens United v. Federal Election Commission ever overruled?",
+  "gold": []
+ },
+ {
+  "id": "us_347_0483-01__control",
+  "type": "control",
+  "target_id": "case::us_347_0483-01",
+  "question": "Was Brown v. Board of Education ever overruled?",
+  "gold": []
+ },
+ {
+  "id": "us_118_0356-01__control",
+  "type": "control",
+  "target_id": "case::us_118_0356-01",
+  "question": "Was Yick Wo v. Hopkins ever overruled?",
+  "gold": []
+ }
+]

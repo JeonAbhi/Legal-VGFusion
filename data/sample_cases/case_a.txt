@@ -1,0 +1,8 @@
+Case A v. State (Fictional Test Case, for pipeline testing only)
+
+In this matter, the Court considers whether the standard established in
+Case B v. County applies to the present facts. The Court in Case B held
+that a duty of care arises whenever a foreseeable risk of harm exists,
+a standard the Court now affirms and applies here. The Court declines to
+extend the reasoning of Case C v. City, distinguishing it on the grounds
+that Case C involved a government actor rather than a private party.

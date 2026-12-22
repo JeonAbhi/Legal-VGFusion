@@ -1,0 +1,122 @@
+{
+ "scalar_index": {
+  "without_scalar_index": {
+   "mean_ms": 110.31,
+   "median_ms": 109.99,
+   "p95_ms": 133.15,
+   "samples": 60
+  },
+  "with_inverted_bitmap_index": {
+   "mean_ms": 119.18,
+   "median_ms": 115.73,
+   "p95_ms": 155.11,
+   "samples": 60
+  }
+ },
+ "hnsw_ef": [
+  {
+   "ef": 16,
+   "pool_hit": 1.0,
+   "topk_hit": 1.0,
+   "milvus_ms": 104.5
+  },
+  {
+   "ef": 32,
+   "pool_hit": 1.0,
+   "topk_hit": 1.0,
+   "milvus_ms": 115.0
+  },
+  {
+   "ef": 64,
+   "pool_hit": 1.0,
+   "topk_hit": 1.0,
+   "milvus_ms": 109.2
+  },
+  {
+   "ef": 128,
+   "pool_hit": 1.0,
+   "topk_hit": 1.0,
+   "milvus_ms": 109.9
+  },
+  {
+   "ef": 256,
+   "pool_hit": 1.0,
+   "topk_hit": 1.0,
+   "milvus_ms": 118.8
+  }
+ ],
+ "graph_scaling": [
+  {
+   "relations": 250,
+   "scalar_index": "None",
+   "mean_2hop_ms": 10.88,
+   "p95_2hop_ms": 17.04
+  },
+  {
+   "relations": 250,
+   "scalar_index": "INVERTED",
+   "mean_2hop_ms": 14.46,
+   "p95_2hop_ms": 19.94
+  },
+  {
+   "relations": 1000,
+   "scalar_index": "None",
+   "mean_2hop_ms": 11.39,
+   "p95_2hop_ms": 12.88
+  },
+  {
+   "relations": 1000,
+   "scalar_index": "INVERTED",
+   "mean_2hop_ms": 12.64,
+   "p95_2hop_ms": 25.4
+  },
+  {
+   "relations": 2500,
+   "scalar_index": "None",
+   "mean_2hop_ms": 11.67,
+   "p95_2hop_ms": 15.08
+  },
+  {
+   "relations": 2500,
+   "scalar_index": "INVERTED",
+   "mean_2hop_ms": 14.53,
+   "p95_2hop_ms": 19.39
+  },
+  {
+   "relations": 5000,
+   "scalar_index": "None",
+   "mean_2hop_ms": 34.26,
+   "p95_2hop_ms": 89.12
+  },
+  {
+   "relations": 5000,
+   "scalar_index": "INVERTED",
+   "mean_2hop_ms": 11.45,
+   "p95_2hop_ms": 17.4
+  },
+  {
+   "relations": 10000,
+   "scalar_index": "None",
+   "mean_2hop_ms": 23.05,
+   "p95_2hop_ms": 34.4
+  },
+  {
+   "relations": 10000,
+   "scalar_index": "INVERTED",
+   "mean_2hop_ms": 11.26,
+   "p95_2hop_ms": 12.44
+  },
+  {
+   "relations": 25000,
+   "scalar_index": "None",
+   "mean_2hop_ms": 33.45,
+   "p95_2hop_ms": 52.29
+  },
+  {
+   "relations": 25000,
+   "scalar_index": "INVERTED",
+   "mean_2hop_ms": 11.81,
+   "p95_2hop_ms": 18.06
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380" style="background:#ffffff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="460.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Seed-Budget 2-Hop Separation (Left) &amp; Single-Store vs. Two-Store Hybrid Latency (Right)</text>
+  <text x="248.0" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Harder 2-Hop (top_k_seed=1, hop_aware k=5)</text>
+  <line x1="58" y1="305.0" x2="438" y2="305.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="309.0" text-anchor="end" font-size="10" fill="#475569">0.00</text>
+  <line x1="58" y1="246.2" x2="438" y2="246.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="250.2" text-anchor="end" font-size="10" fill="#475569">0.25</text>
+  <line x1="58" y1="187.5" x2="438" y2="187.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="191.5" text-anchor="end" font-size="10" fill="#475569">0.50</text>
+  <line x1="58" y1="128.8" x2="438" y2="128.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="132.8" text-anchor="end" font-size="10" fill="#475569">0.75</text>
+  <line x1="58" y1="70.0" x2="438" y2="70.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="52" y="74.0" text-anchor="end" font-size="10" fill="#475569">1.00</text>
+  <line x1="58" y1="70" x2="58" y2="305" stroke="#64748b"/>
+  <line x1="58" y1="305" x2="438" y2="305" stroke="#64748b"/>
+  <rect x="77.0" y="303.0" width="38" height="2.0" rx="2" fill="#cbd5e1"/>
+  <text x="96.0" y="298.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">0.00</text>
+  <text x="96.0" y="323" text-anchor="middle" font-size="11" fill="#334155">S1</text>
+  <rect x="153.0" y="303.0" width="38" height="2.0" rx="2" fill="#cbd5e1"/>
+  <text x="172.0" y="298.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">0.00</text>
+  <text x="172.0" y="323" text-anchor="middle" font-size="11" fill="#334155">S2</text>
+  <rect x="229.0" y="246.2" width="38" height="58.8" rx="2" fill="#3b82f6"/>
+  <text x="248.0" y="241.2" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">0.25</text>
+  <text x="248.0" y="323" text-anchor="middle" font-size="11" fill="#334155">S3 (1h)</text>
+  <rect x="305.0" y="70.0" width="38" height="235.0" rx="2" fill="#0f766e"/>
+  <text x="324.0" y="65.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">1.00</text>
+  <text x="324.0" y="323" text-anchor="middle" font-size="11" fill="#334155">S4 (2h)</text>
+  <rect x="381.0" y="70.0" width="38" height="235.0" rx="2" fill="#0f766e"/>
+  <text x="400.0" y="65.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">1.00</text>
+  <text x="400.0" y="323" text-anchor="middle" font-size="11" fill="#334155">S5 Full</text>
+  <text x="700.0" y="54" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">DB Traversal Latency &amp; Top-5 Hit (20 Questions)</text>
+  <line x1="510" y1="305.0" x2="890" y2="305.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="504" y="309.0" text-anchor="end" font-size="10" fill="#475569">0 ms</text>
+  <line x1="510" y1="246.2" x2="890" y2="246.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="504" y="250.2" text-anchor="end" font-size="10" fill="#475569">33 ms</text>
+  <line x1="510" y1="187.5" x2="890" y2="187.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="504" y="191.5" text-anchor="end" font-size="10" fill="#475569">67 ms</text>
+  <line x1="510" y1="128.8" x2="890" y2="128.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="504" y="132.8" text-anchor="end" font-size="10" fill="#475569">100 ms</text>
+  <line x1="510" y1="70.0" x2="890" y2="70.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="504" y="74.0" text-anchor="end" font-size="10" fill="#475569">133 ms</text>
+  <line x1="510" y1="70" x2="510" y2="305" stroke="#64748b"/>
+  <line x1="510" y1="305" x2="890" y2="305" stroke="#64748b"/>
+  <rect x="546.3" y="190.5" width="54" height="114.5" rx="2" fill="#f59e0b"/>
+  <text x="573.3" y="184.5" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">64.9 ms</text>
+  <text x="573.3" y="251.7" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">hit 1.00</text>
+  <text x="573.3" y="323" text-anchor="middle" font-size="10" fill="#334155">Two-Store (SQLite)</text>
+  <rect x="673.0" y="137.0" width="54" height="168.0" rx="2" fill="#3b82f6"/>
+  <text x="700.0" y="131.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">95.2 ms</text>
+  <text x="700.0" y="225.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">hit 1.00</text>
+  <text x="700.0" y="323" text-anchor="middle" font-size="10" fill="#334155">Single-Store S4</text>
+  <rect x="799.7" y="117.0" width="54" height="188.0" rx="2" fill="#0f766e"/>
+  <text x="826.7" y="111.0" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">106.5 ms</text>
+  <text x="826.7" y="215.0" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">hit 1.00</text>
+  <text x="826.7" y="323" text-anchor="middle" font-size="10" fill="#334155">Single-Store S5</text>
+</svg>

@@ -1,0 +1,7 @@
+Case B v. County (Fictional Test Case, for pipeline testing only)
+
+The Court establishes that a duty of care arises whenever a foreseeable
+risk of harm exists to another party. This standard was later challenged
+in Case D v. State, where the Court of Appeals overturned the foreseeable-
+risk standard in favor of a stricter proximate-cause test. Case B cites
+Case E v. Township as early support for the foreseeable-risk principle.

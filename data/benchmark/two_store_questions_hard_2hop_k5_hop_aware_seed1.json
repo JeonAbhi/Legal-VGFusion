@@ -1,0 +1,58 @@
+[
+ {
+  "system": "Two-Store Hybrid (Milvus+SQLite)",
+  "qid": "us_372_0335-01__us_316_0455-01__hard2hop",
+  "qtype": "hard2hop",
+  "pool_hit": true,
+  "topk_hit": true,
+  "topk_group_recall": 1.0,
+  "answer_ok": true,
+  "pool_size": 101,
+  "vector_db_ms": 71.28,
+  "graph_db_ms": 4.47,
+  "db_ms": 75.75,
+  "rerank_s": 0.03755440004169941
+ },
+ {
+  "system": "Two-Store Hybrid (Milvus+SQLite)",
+  "qid": "us_539_0558-01__us_478_0186-01__hard2hop",
+  "qtype": "hard2hop",
+  "pool_hit": true,
+  "topk_hit": true,
+  "topk_group_recall": 1.0,
+  "answer_ok": true,
+  "pool_size": 107,
+  "vector_db_ms": 65.07,
+  "graph_db_ms": 3.2,
+  "db_ms": 68.27,
+  "rerank_s": 0.01191769982688129
+ },
+ {
+  "system": "Two-Store Hybrid (Milvus+SQLite)",
+  "qid": "us_558_0310-01__us_494_0652-01__hard2hop",
+  "qtype": "hard2hop",
+  "pool_hit": true,
+  "topk_hit": true,
+  "topk_group_recall": 1.0,
+  "answer_ok": true,
+  "pool_size": 84,
+  "vector_db_ms": 69.28,
+  "graph_db_ms": 2.73,
+  "db_ms": 72.01,
+  "rerank_s": 0.009784199995920062
+ },
+ {
+  "system": "Two-Store Hybrid (Milvus+SQLite)",
+  "qid": "us_558_0310-01__us_540_0093-01__hard2hop",
+  "qtype": "hard2hop",
+  "pool_hit": true,
+  "topk_hit": true,
+  "topk_group_recall": 1.0,
+  "answer_ok": true,
+  "pool_size": 84,
+  "vector_db_ms": 65.11,
+  "graph_db_ms": 3.45,
+  "db_ms": 68.56,
+  "rerank_s": 0.009115200024098158
+ }
+]

@@ -1,0 +1,283 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\raggedbottom
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+
+\begin{document}
+
+\title{Single-Store Vector--Graph Fusion for Multi-Hop Retrieval Over U.S. Case Law}
+
+\author{
+  \IEEEauthorblockN{TODO: Author Name}
+  \IEEEauthorblockA{
+    Department of Computer Science and Engineering (M.Tech)\\
+    TODO: University / Institute Name\\
+    TODO: City, Country\\
+    Email: TODO: author@institution.edu
+  }
+}
+
+\maketitle
+
+\begin{abstract}
+Multi-hop question answering over judicial precedents requires traversing directed citation and treatment relationships across opinions—such as identifying which case overruled a precedent and which earlier authorities the overruled opinion relied upon. Conventional retrieval-augmented generation (RAG) pipelines address multi-hop reasoning either by pairing a vector database with a separate graph database (introducing data duplication, schema drift, and cross-store synchronization overhead) or by running iterative large language model (LLM) agent loops (adding multi-second generation latency per hop). The proposed work adapts and empirically evaluates \emph{single-store vector--graph fusion} for U.S. case law inside a single Milvus v2.6.9 Standalone engine. Both legal entities and directed relations (\texttt{cites}, \texttt{overturns}) are encoded as 768-dimensional HNSW vectors alongside scalar endpoint identifiers indexed with Milvus \texttt{INVERTED} and \texttt{BITMAP} indexes. At query time, a single query embedding seeds both collections, and multi-hop expansion executes via one batched scalar-filtered query per hop with zero generative LLM calls. On a verified Caselaw Access Project (CAP) corpus of 90 cases and 226 directed edges evaluated over 20 positive, 5 negative-control, and 4 seed-constrained 2-hop queries, flat cosine reranking achieves 0.80 Top-5 hit rate (0.90 at $k{=}10$) due to anchor-case citation crowding, whereas the proposed stratified \emph{hop-aware} reranker achieves \textbf{1.00} Top-5 hit rate (20/20), \textbf{1.00} extractive answer accuracy, and \textbf{1.00} control accuracy (0/5 false positives) in 84--107\,ms of Milvus query time—outperforming a 359-chunk Naive RAG baseline (0.35 passage hit) and matching a two-store Milvus+SQLite hybrid (1.00 hit) without a second database engine. Scaling experiments up to 25,000 edges further confirm that \texttt{INVERTED} scalar indexing keeps 2-hop batched traversal nearly flat at 11.81\,ms mean (18.06\,ms P95), yielding a 2.83$\times$ mean (2.89$\times$ P95) speedup over unindexed scans.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Vector database management systems, multi-hop retrieval, legal information retrieval, Milvus, HNSW, inverted scalar index, subgraph expansion.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Legal research frequently demands tracing chains of precedent across multiple judicial decisions rather than matching isolated paragraphs. Consider a 1-hop treatment query (\emph{``Was Betts v.\ Brady ever overruled?''}) versus a 2-hop provenance query (\emph{``What authorities did the case overruled by Gideon v.\ Wainwright rely on?''}). Answering the second query requires resolving the directed treatment relation $\text{Gideon} \xrightarrow{\text{overturns}} \text{Betts}$ and subsequently traversing $\text{Betts} \xrightarrow{\text{cites}} \text{Authorities}$.
+
+Standard retrieval-augmented generation (RAG) systems~\cite{lewis2020rag} struggle on such queries for three reasons:
+\begin{enumerate}
+    \item \textbf{Long-Opinion Burial:} U.S.\ Supreme Court opinions span tens of thousands of characters; an explicit overruling holding often occupies a single sentence, so flat top-$k$ passage retrieval routinely misses either the overruling sentence or the linked citations in the target case.
+    \item \textbf{Dual-Database Operational Overhead:} Pairing a vector database (e.g., Milvus~\cite{wang2021milvus}) with a dedicated graph engine (e.g., Neo4j) or relational store duplicates storage, complicates deployment, and forces cross-store joins and synchronization.
+    \item \textbf{Iterative Agent Latency and Quotas:} Hop-by-hop LLM agents require $N$ sequential generative calls per query, inflating latency and exhausting free-tier API quotas.
+\end{enumerate}
+
+Inspired by single-store vector--graph retrieval patterns~\cite{zilliz_vector_graph_rag} and hybrid vector--scalar query processing in modern Vector Database Management Systems (VDBMSs)~\cite{pan2024survey_vdbms}, the proposed work implements and evaluates a \emph{single-store vector--graph fusion} architecture for U.S.\ case law inside Milvus v2.6.9. The primary contributions are:
+\begin{itemize}
+    \item \textbf{Single-Store Dual-Vector Schema:} Both case entities and directed legal relations are represented as HNSW vectors in two collections within one Milvus instance, attaching \texttt{INVERTED} and \texttt{BITMAP} scalar indexes to relation endpoints to support graph traversal without a separate graph database.
+    \item \textbf{Zero-API Treatment Extraction \& Resolution:} Caselaw Access Project (CAP) gold citation edges~\cite{cap_lil} are combined with a conservative rule-based treatment extractor (\texttt{overturns}, \texttt{affirms}, \texttt{distinguishes}) that filters out negations, party briefs, and quoted dissents, plus a 3-tier citation/name resolver.
+    \item \textbf{Hop-Aware Reranking:} This study diagnoses why flat cosine reranking suffers from anchor-citation crowding on 2-hop queries and introduces a zero-API stratified \texttt{hop\_aware} reranker that lifts Top-5 hit rate from 0.80 to \textbf{1.00}.
+    \item \textbf{Comprehensive Baselines \& DBMS Scaling:} Five internal ablations (\texttt{S1}--\texttt{S5}) are evaluated against a 359-passage Naive Chunk RAG baseline, a Two-Store Milvus+SQLite hybrid, adversarial non-overruled controls, a seed-constrained 2-hop split, and Milvus scaling up to 25,000 relations.
+\end{itemize}
+
+\section{Related Work and Positioning}
+Traditional Graph RAG architectures such as Microsoft GraphRAG~\cite{edge2024graphrag} extract entity--relation graphs and perform community summarization or separate graph traversal alongside vector search. HippoRAG~2~\cite{gutierrez2025hipporag2} advances non-parametric continual memory by coupling dense retrieval with Personalized PageRank over a knowledge graph. While effective, dual-engine pipelines require maintaining graph indices external to the vector database.
+
+Zilliz's open-source Vector Graph RAG repository~\cite{zilliz_vector_graph_rag} demonstrates that entities and relations can instead be stored together as vectors inside Milvus, replacing iterative graph traversal with batched single-pass subgraph expansion. From a database systems perspective, Pan, Wang, and Li~\cite{pan2024survey_vdbms} highlight hybrid queries—combining approximate nearest-neighbor (ANN) vector search via HNSW~\cite{malkov2020hnsw} with relational scalar predicates—as a foundational challenge for modern VDBMSs~\cite{wang2021milvus}.
+
+In the legal domain, LegalBench~\cite{guha2023legalbench} provides 162 collaboratively built tasks covering six types of legal reasoning (such as issue-spotting, rule-application, and statutory interpretation). Because LegalBench focuses on single-document reasoning rather than multi-hop precedent traversal across a citation graph, the evaluation benchmark in this study is constructed directly from verified CAP citation links and Court-authored overruling sentences.
+
+\section{System Architecture and Ingestion Pipeline}
+
+\subsection{Single-Store Milvus Schema}
+All data resides inside a single containerized Milvus v2.6.9 Standalone instance (with embedded etcd and local storage) across two collections, both indexed with HNSW (\texttt{M=16}, \texttt{efConstruction=200}, \texttt{COSINE} metric, 768-dimensional L2-normalized \texttt{gemini-embedding-001} embeddings):
+\begin{itemize}
+    \item \textbf{\texttt{legal\_entities}:} Stores \texttt{pk}, \texttt{entity\_id} (\texttt{VARCHAR}, \texttt{INVERTED} index), \texttt{name}, \texttt{type}, \texttt{source\_doc}, and \texttt{embedding} (encoding \texttt{"case: <Name>, <Cite>"}).
+    \item \textbf{\texttt{legal\_relations}:} Stores \texttt{pk}, \texttt{source\_id} (\texttt{INVERTED}), \texttt{target\_id} (\texttt{INVERTED}), \texttt{rel\_type} (\texttt{BITMAP}), \texttt{source\_doc}, and \texttt{embedding} (encoding the natural-language triple \texttt{"<Source> <rel\_type> <Target>"}).
+\end{itemize}
+Vectorizing relations allows semantic queries phrased without explicit edge labels (e.g., \emph{``Is Bowers v.\ Hardwick still good law?''}) to match \texttt{overturns} relations directly during Hop-0 search.
+
+\subsection{Corpus Construction and Rule Extraction}
+Using \texttt{fetch\_cap.py}, a breadth-first snowball crawl over CAP \texttt{cites\_to} metadata starts from 10 landmark U.S.\ Supreme Court opinions. The primary benchmark corpus contains \textbf{90 cases and 222 gold \texttt{cites} edges}. To test larger-scale rule extraction without disturbing the verified benchmark, an expanded corpus of \textbf{250 cases and 874 \texttt{cites} edges} was also crawled.
+
+Because Gemini free-tier daily generation quotas prevented full-corpus LLM extraction, the pipeline employs a deterministic zero-API \texttt{RuleExtractor} (\texttt{rules\_extract.py}). For \texttt{overturns}, it matches active (\emph{``we now overrule \dots''}) and passive (\emph{``should be and now is overruled''}) holding patterns while rejecting negations (\emph{``not''}, \emph{``decline to overrule''}), \emph{``whether''} clauses, party-argument attributions (\emph{``brief''}, \emph{``plea''}, \emph{``contend''}, \emph{``claims''}, \emph{``said''}), and triggers inside unclosed quotation marks. Across the 10 landmark opinions, it extracted \textbf{4 verified \texttt{overturns} edges}:
+\begin{enumerate}
+    \item \emph{Gideon v.\ Wainwright} (372 U.S.\ 335) $\rightarrow$ \emph{Betts v.\ Brady} (316 U.S.\ 455)
+    \item \emph{Lawrence v.\ Texas} (539 U.S.\ 558) $\rightarrow$ \emph{Bowers v.\ Hardwick} (478 U.S.\ 186)
+    \item \emph{Citizens United v.\ FEC} (558 U.S.\ 310) $\rightarrow$ \emph{Austin v.\ Michigan Chamber of Commerce} (494 U.S.\ 652)
+    \item \emph{Citizens United v.\ FEC} (558 U.S.\ 310) $\rightarrow$ \emph{McConnell v.\ FEC} (540 U.S.\ 93) (partial overruling)
+\end{enumerate}
+Running the extended extractor across all 250 expanded CAP opinions additionally identifies \texttt{affirms} (\emph{Adamson v.\ California} $\rightarrow$ \emph{Twining v.\ New Jersey}; \emph{Wolf v.\ Colorado} $\rightarrow$ \emph{Palko v.\ Connecticut}) and \texttt{distinguishes} (\emph{State v.\ Madison} $\rightarrow$ \emph{Boyd v.\ United States}).
+
+\subsection{Entity Resolution and Disk Caching}
+Case mentions are resolved to canonical IDs via a 3-tier cascade: (1) exact normalized primary reporter citation (e.g., \texttt{372 U.S.\ 335} $\rightarrow$ \texttt{372us335}), which matched all \textbf{14/14} landmark mentions; (2) unique normalized case name or unambiguous first party ($\ge 4$ characters, excluding generic terms such as \emph{State} or \emph{United States}); and (3) deterministic external ID fallback. All embeddings are cached on disk in \texttt{embeddings.jsonl} with client-side rate pacing, cutting warm end-to-end single-query CLI execution (\texttt{run\_query.py}) from 71.79\,s (under HTTP 429 retries) down to \textbf{0.58\,s}.
+
+\section{Single-Pass Retrieval and Hop-Aware Reranking}
+
+\subsection{Single-Pass Subgraph Expansion}
+Given a query $q$, \texttt{subgraph\_expansion.py} embeds $q$ once and executes:
+\begin{itemize}
+    \item \textbf{Hop 0 (Dual Vector Seeding):} Top-$k_{\text{seed}}$ ($=5$) ANN searches on both \texttt{legal\_entities} and \texttt{legal\_relations} (\texttt{ef=64}). Seed relation endpoints are fetched and merged into the frontier $F_0$.
+    \item \textbf{Hops $1 \dots H$ ($H{=}2$):} Each hop issues a single batched scalar-filtered query on \texttt{legal\_relations}:
+    \begin{equation}
+        \texttt{source\_id in [}F_{h-1}\texttt{] or target\_id in [}F_{h-1}\texttt{]}
+    \end{equation}
+    capped at \texttt{MAX\_CANDIDATES=50}, expanding the frontier until $H$ hops or the candidate limit is reached.
+\end{itemize}
+
+\subsection{Hop-Aware Stratified Reranking}
+In flat \texttt{embedding} reranking, every formatted candidate (\texttt{[relation] A --rel--> B} or \texttt{[entity] A}) is ranked purely by cosine similarity $\mathbf{v}_c^\top \mathbf{v}_q$. Because 2-hop questions explicitly name the overruling anchor case (e.g., \emph{Gideon v.\ Wainwright}), all 1-hop \texttt{Gideon --cites--> ...} edges receive a strong lexical/semantic similarity boost and crowd out \texttt{Betts --cites--> ...} edges from the top-$k$.
+
+To eliminate anchor crowding without extra API calls, the proposed \texttt{hop\_aware} reranker computes the exact same cosine scores and partitions candidates into three structural priority strata:
+\begin{enumerate}
+    \item \textbf{Treatment strata} $(\texttt{treat}, \text{rel\_type}, \text{target\_id})$ for non-\texttt{cites} edges (taking the highest-scoring item per target, up to $\max(2, \lfloor k/2 \rfloor)$ slots);
+    \item \textbf{Citation strata} $(\texttt{cites}, \text{norm\_name}(\text{source\_id}))$, selecting the top-scoring citation from each distinct source case in turn;
+    \item \textbf{Leftover fill}, filling any remaining slots globally by cosine score.
+\end{enumerate}
+
+\section{Experimental Setup and Evaluation Metrics}
+
+\subsection{Benchmark Question Sets}
+From the 4 verified overruling pairs and CAP citation graph, \texttt{make\_questions.py} generates:
+\begin{itemize}
+    \item \textbf{Core Benchmark (20 questions):} Four 1-hop wordings per pair (\texttt{direct}, \texttt{which}, \texttt{vague}, \texttt{short}) plus one 2-hop chain (\texttt{2hop}: \emph{``What authorities did the case overruled by $Z$ rely on?''}), requiring both $(Z, Y, \text{overturns})$ and at least one $(Y, X, \text{cites})$ edge.
+    \item \textbf{Control Suite (25 questions):} Adds 5 negative controls asking whether non-overruled cases (\emph{Gideon}, \emph{Lawrence}, \emph{Citizens United}, \emph{Brown}, \emph{Yick Wo}) were overruled—testing directionality and false-positive resistance.
+    \item \textbf{Harder 2-Hop Split (4 questions, \texttt{--top-k-seed 1}):} Restricts Hop-0 entity seeding to the single top match so companion cases are not pre-seeded at Hop 0.
+\end{itemize}
+
+\subsection{Baselines and Metrics}
+Five internal Milvus ablations—\texttt{S1} (entity-only, 0 hops), \texttt{S2} (+ relation seeds, 0 hops), \texttt{S3} (1-hop, entity seeds), \texttt{S4} (2-hop, entity seeds), and \texttt{S5} (full: 2-hop + relation seeds)—are compared against two external baselines:
+\begin{itemize}
+    \item \textbf{Naive Chunk RAG (\texttt{legal\_chunks}):} Chunks the 10 landmark opinions into 359 passages ($\approx$3,000 chars, 300 overlap) in Milvus, scored by both \emph{Doc-level hit} and strict \emph{Passage-evidence hit} (requiring both target mention and overruling verb in the same chunk).
+    \item \textbf{Two-Store Hybrid (Milvus + SQLite):} Stores entity vectors in Milvus and edge topology in a B-tree-indexed SQLite database (\texttt{relations\_graph.db}, 86,016\,B), executing Hop 0 in Milvus and Hops 1--2 via SQL \texttt{IN} queries.
+\end{itemize}
+The evaluation reports \textbf{Pool Hit} (all gold evidence groups present in the candidate pool), \textbf{Top-$k$ Hit} (all gold groups present in the top-$k$ reranked list), \textbf{Top-$k$ Group Recall} (fraction of gold groups satisfied), zero-LLM \textbf{Extractive Answer Accuracy}, and pure \textbf{Milvus/DB latency (ms/query)}.
+
+\section{Results and DBMS Analysis}
+
+\subsection{Main Ablation and Reranker Results}
+Table~\ref{tab:main_eval} summarizes the live warm-cache evaluation across the 20 core questions, and Fig.~\ref{fig:ablation} compares all variants against Naive Chunk RAG.
+
+\begin{table}[!htbp]
+\centering
+\caption{Main Ablation on 20 Core Questions (Warm Cache)}
+\label{tab:main_eval}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System ($k$, Reranker)} & \textbf{Pool} & \textbf{Top-$k$} & \textbf{Grp Rec.} & \textbf{DB (ms)} \\
+\midrule
+S1 entity-only ($k{=}5$, emb)        & 0.00 & 0.00 & 0.00 & 78 \\
+S2 + rel.\ seeds ($k{=}5$, emb)      & 0.75 & 0.75 & 0.85 & 91 \\
+S3 1-hop ($k{=}5$, emb)              & 1.00 & 0.80 & 0.88 & 82 \\
+S4 2-hop ($k{=}5$, emb)              & 1.00 & 0.80 & 0.88 & 93 \\
+S5 full ($k{=}5$, emb)               & 1.00 & 0.80 & 0.88 & 108 \\
+\midrule
+S3 1-hop ($k{=}10$, emb)             & 1.00 & 0.90 & 0.95 & 93 \\
+S4 2-hop ($k{=}10$, emb)             & 1.00 & 0.90 & 0.95 & 108 \\
+S5 full ($k{=}10$, emb)              & 1.00 & 0.90 & 0.95 & 119 \\
+\midrule
+S3 1-hop ($k{=}5$, \texttt{hop\_aware}) & 1.00 & \textbf{1.00} & \textbf{1.00} & 84 \\
+S4 2-hop ($k{=}5$, \texttt{hop\_aware}) & 1.00 & \textbf{1.00} & \textbf{1.00} & 95 \\
+S5 full ($k{=}5$, \texttt{hop\_aware})  & 1.00 & \textbf{1.00} & \textbf{1.00} & 107 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/ablation_comparison.png}
+\caption{Retrieval hit rate across Naive Chunk RAG (359 chunks) and Milvus single-store ablations S1--S5 on the 20 core questions.}
+\label{fig:ablation}
+\end{figure}
+
+Key observations:
+\begin{itemize}
+    \item \textbf{Relation vectors at Hop 0:} Adding relation embeddings (\texttt{S2}) lifts hit rate from 0.00 to \textbf{0.75} (15/20) with \emph{zero graph hops}, failing only on \texttt{2hop} (0/4) and one \texttt{vague} query.
+    \item \textbf{Naive Chunk RAG vs.\ Graph Fusion:} Naive Chunk RAG reaches only \textbf{0.45} doc-level hit and \textbf{0.35} passage hit at $k{=}5$ (\textbf{0.00} on \texttt{2hop}), rising to \textbf{0.40} passage hit at $k{=}10$ (5--10\,ms DB time).
+    \item \textbf{Anchor crowding fixed by \texttt{hop\_aware}:} Flat \texttt{embedding} reranking misses 4/20 at $k{=}5$ (including 3/4 \texttt{2hop}) and 2/20 at $k{=}10$ (\emph{Gideon} and \emph{Lawrence} \texttt{2hop}). Switching to \texttt{hop\_aware} yields \textbf{1.00 Top-5 Hit (0 misses)} and \textbf{1.00} extractive answer accuracy, and scores \textbf{1.00 (25/25)} when the 5 adversarial controls are included (0 false positives).
+\end{itemize}
+\FloatBarrier
+
+\subsection{Harder 2-Hop Separation and Two-Store Parity}
+With \texttt{TOP\_K\_SEED=5} on 90 cases, overruled cases (\emph{Betts}, \emph{Bowers}, \emph{McConnell}) frequently enter Hop-0 entity seeds directly, allowing 1-hop expansion (\texttt{S3}) to achieve 1.00 Pool Hit. Constraining Hop-0 to \texttt{--top-k-seed 1} (Table~\ref{tab:hard_two}, Fig.~\ref{fig:hard_two}) drops \texttt{S3} to \textbf{0.25} while \texttt{S4} and \texttt{S5} achieve \textbf{1.00}, confirming genuine 2-hop necessity.
+
+Comparing against the Two-Store Hybrid (Milvus entities + SQLite B-tree graph, synced in 0.448\,s), both achieve \textbf{1.00} Top-5 hit (64.9\,ms total DB time for Milvus+SQLite vs.\ 107\,ms for \texttt{S5}). Single-store Milvus delivers identical retrieval accuracy with one database engine, zero sync overhead, and 0-hop relation seeding.
+
+\begin{table}[!htbp]
+\centering
+\caption{Harder 2-Hop (\texttt{--top-k-seed 1}) \& Two-Store Comparison ($k{=}5$, \texttt{hop\_aware})}
+\label{tab:hard_two}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{System / Benchmark} & \textbf{Pool} & \textbf{Top-5} & \textbf{Ans.} & \textbf{DB (ms)} \\
+\midrule
+S1 / S2 (Hard 2-hop, seed=1) & 0.00 & 0.00 & 0.00 / 0.50 & 105 / 93 \\
+S3 1-hop (Hard 2-hop, seed=1) & 0.25 & 0.25 & 0.75 & 82 \\
+S4 2-hop (Hard 2-hop, seed=1) & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 121 \\
+S5 full (Hard 2-hop, seed=1)  & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 100 \\
+\midrule
+Two-Store Hybrid (20q, seed=5) & 1.00 & 1.00 & 1.00 & 64.9 \\
+Two-Store Hybrid (Hard 2-hop)  & 1.00 & 1.00 & 1.00 & 71.1 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/hard_2hop_and_two_store.png}
+\caption{Left: 1-hop (\texttt{S3}) vs.\ 2-hop (\texttt{S4}/\texttt{S5}) separation under \texttt{top\_k\_seed=1}. Right: Two-Store (Milvus+SQLite) vs.\ Single-Store Milvus latency and accuracy.}
+\label{fig:hard_two}
+\end{figure}
+\FloatBarrier
+
+\subsection{DBMS Index Crossover and 25k Scaling}
+Milvus storage behavior was benchmarked across three dimensions (\texttt{dbms\_bench.py}):
+\begin{enumerate}
+    \item \textbf{Small-Table Index Crossover (226 relations):} Unindexed scans (110.31\,ms mean / 133.15\,ms P95) slightly outperform \texttt{INVERTED+BITMAP} (119.18\,ms mean / 155.11\,ms P95) due to fixed index-lookup overhead on a single small segment.
+    \item \textbf{Graph Scaling (250 to 25,000 relations, Table~\ref{tab:scaling}, Fig.~\ref{fig:scaling}):} From 5,000 edges upward, unindexed filtering degrades sharply (peaking at 89.12\,ms P95 at 5k and 33.45\,ms mean / 52.29\,ms P95 at 25k), while the \texttt{INVERTED} index remains flat at \textbf{11.26--14.53\,ms} across 100$\times$ growth (\textbf{2.83$\times$ mean and 2.89$\times$ P95 speedup} at 25k).
+    \item \textbf{HNSW \texttt{ef} Sweep (\texttt{16..256}):} Pool and Top-5 hit remain 1.00 across all settings (104.5--118.8\,ms).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Batched 2-Hop Expansion Scaling: Unindexed vs.\ \texttt{INVERTED}}
+\label{tab:scaling}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+\textbf{Relations} & \textbf{None Mean} & \textbf{None P95} & \textbf{INV.\ Mean} & \textbf{INV.\ P95} \\
+\midrule
+250    & 10.88\,ms & 17.04\,ms & 14.46\,ms & 19.94\,ms \\
+1,000  & 11.39\,ms & 12.88\,ms & 12.64\,ms & 25.40\,ms \\
+2,500  & 11.67\,ms & 15.08\,ms & 14.53\,ms & 19.39\,ms \\
+5,000  & 34.26\,ms & 89.12\,ms & \textbf{11.45\,ms} & \textbf{17.40\,ms} \\
+10,000 & 23.05\,ms & 34.40\,ms & \textbf{11.26\,ms} & \textbf{12.44\,ms} \\
+25,000 & 33.45\,ms & 52.29\,ms & \textbf{11.81\,ms} & \textbf{18.06\,ms} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/dbms_scaling.png}
+\caption{Batched 2-hop frontier expansion latency from 250 to 25,000 relations inside Milvus, illustrating the scalar-index crossover.}
+\label{fig:scaling}
+\end{figure}
+\FloatBarrier
+
+\subsection{Interactive Graph Visualization}
+A self-contained offline HTML visualizer (\texttt{build\_viz.py}, Fig.~\ref{fig:viz}) displays all 90 nodes and 226 edges with hop-arrival rings and gold-highlighted evidence paths across \texttt{S1}--\texttt{S5}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/viz_whole_graph.png}\\[4pt]
+\includegraphics[width=\columnwidth]{figures/viz_gideon_s5_hop2.png}
+\caption{Offline visualizer: full 90-case graph (top) and \emph{Gideon} 2-hop expansion under \texttt{S5} at Hop 2 (bottom).}
+\label{fig:viz}
+\end{figure}
+\FloatBarrier
+
+\section{Limitations}
+\begin{enumerate}
+    \item \textbf{Small Verified Benchmark:} Positive questions cover 20 queries from 4 verified overruling pairs (supplemented by 5 controls and 4 hard 2-hop queries).
+    \item \textbf{S1 Baseline by Design:} Entity-only search cannot emit directed relation tuples and scores 0.00 on relation gold sets; this limitation is mitigated by comparing against Naive Chunk RAG and Two-Store SQLite.
+    \item \textbf{Rule-Based Treatment Coverage:} Gemini free-tier daily quota caps prevented full-corpus LLM extraction; deterministic rules miss implicit repudiations lacking explicit \emph{overrule/overturn} verbs (such as \emph{Brown v.\ Board} vs.\ \emph{Plessy v.\ Ferguson}).
+    \item \textbf{Conservative Short-Name Matching:} Restricting short names to unique corpus cases favors precision over recall.
+\end{enumerate}
+
+\section{Conclusion}
+The proposed work demonstrates that storing legal entities and directed relations as HNSW vectors inside a single Milvus instance—combined with \texttt{INVERTED} scalar indexes on edge endpoints and hop-aware stratified reranking—eliminates the operational complexity of dual vector+graph deployments and query-time LLM agent loops. The proposed system achieves \textbf{1.00} Top-5 hit rate and \textbf{1.00} extractive answer accuracy on verified U.S.\ case-law chains (versus 0.35 for Naive Chunk RAG), matches Two-Store Milvus+SQLite parity, runs warm queries end-to-end in \textbf{0.58\,s}, and scales flatly to 25,000 edges. Future work includes scaling LLM extraction of implicit legal treatments and evaluating temporal and court-filtered hybrid ANN queries.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

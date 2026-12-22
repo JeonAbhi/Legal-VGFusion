@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="420" viewBox="0 0 920 420" style="background:#ffffff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <text x="460.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">Retrieval Hit Rate: Naive Chunk RAG vs. Single-Store Vector-Graph Fusion (20 Questions)</text>
+  <rect x="64" y="42" width="12" height="12" rx="2" fill="#93c5fd"/>
+  <text x="81" y="52" font-size="11" fill="#334155">Doc/Pool Hit</text>
+  <rect x="174.0" y="42" width="12" height="12" rx="2" fill="#3b82f6"/>
+  <text x="191.0" y="52" font-size="11" fill="#334155">Top-5 (embedding)</text>
+  <rect x="316.5" y="42" width="12" height="12" rx="2" fill="#1d4ed8"/>
+  <text x="333.5" y="52" font-size="11" fill="#334155">Top-10 (embedding)</text>
+  <rect x="465.5" y="42" width="12" height="12" rx="2" fill="#0f766e"/>
+  <text x="482.5" y="52" font-size="11" fill="#334155">Top-5 (hop_aware)</text>
+  <rect x="608.0" y="42" width="12" height="12" rx="2" fill="#64748b"/>
+  <text x="625.0" y="52" font-size="11" fill="#334155">Naive Passage Hit</text>
+  <line x1="64" y1="344.0" x2="890" y2="344.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="348.0" text-anchor="end" font-size="11" fill="#475569">0.00</text>
+  <line x1="64" y1="275.0" x2="890" y2="275.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="279.0" text-anchor="end" font-size="11" fill="#475569">0.25</text>
+  <line x1="64" y1="206.0" x2="890" y2="206.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="210.0" text-anchor="end" font-size="11" fill="#475569">0.50</text>
+  <line x1="64" y1="137.0" x2="890" y2="137.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="141.0" text-anchor="end" font-size="11" fill="#475569">0.75</text>
+  <line x1="64" y1="68.0" x2="890" y2="68.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56" y="72.0" text-anchor="end" font-size="11" fill="#475569">1.00</text>
+  <line x1="64" y1="68" x2="64" y2="344" stroke="#64748b" stroke-width="1.2"/>
+  <line x1="64" y1="344" x2="890" y2="344" stroke="#64748b" stroke-width="1.2"/>
+  <rect x="92.8" y="219.8" width="24.0" height="124.2" rx="2" fill="#94a3b8"/>
+  <text x="104.8" y="215.8" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.45</text>
+  <rect x="120.8" y="247.4" width="24.0" height="96.6" rx="2" fill="#64748b"/>
+  <text x="132.8" y="243.4" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.35</text>
+  <rect x="148.8" y="233.6" width="24.0" height="110.4" rx="2" fill="#475569"/>
+  <text x="160.8" y="229.6" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.40</text>
+  <text x="132.8" y="364" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Naive Chunk RAG</text>
+  <rect x="216.5" y="343.0" width="24.0" height="1.0" rx="2" fill="#93c5fd"/>
+  <rect x="244.5" y="343.0" width="24.0" height="1.0" rx="2" fill="#3b82f6"/>
+  <rect x="272.5" y="343.0" width="24.0" height="1.0" rx="2" fill="#1d4ed8"/>
+  <rect x="300.5" y="343.0" width="24.0" height="1.0" rx="2" fill="#0f766e"/>
+  <text x="270.5" y="364" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">S1 Entity-Only</text>
+  <rect x="354.2" y="137.0" width="24.0" height="207.0" rx="2" fill="#93c5fd"/>
+  <text x="366.2" y="133.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.75</text>
+  <rect x="382.2" y="137.0" width="24.0" height="207.0" rx="2" fill="#3b82f6"/>
+  <text x="394.2" y="133.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.75</text>
+  <rect x="410.2" y="137.0" width="24.0" height="207.0" rx="2" fill="#1d4ed8"/>
+  <text x="422.2" y="133.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.75</text>
+  <rect x="438.2" y="137.0" width="24.0" height="207.0" rx="2" fill="#0f766e"/>
+  <text x="450.2" y="133.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.75</text>
+  <text x="408.2" y="364" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">S2 +Rel Seeds</text>
+  <rect x="491.8" y="68.0" width="24.0" height="276.0" rx="2" fill="#93c5fd"/>
+  <text x="503.8" y="64.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">1.00</text>
+  <rect x="519.8" y="123.2" width="24.0" height="220.8" rx="2" fill="#3b82f6"/>
+  <text x="531.8" y="119.2" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.80</text>
+  <rect x="547.8" y="95.6" width="24.0" height="248.4" rx="2" fill="#1d4ed8"/>
+  <text x="559.8" y="91.6" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.90</text>
+  <rect x="575.8" y="68.0" width="24.0" height="276.0" rx="2" fill="#0f766e"/>
+  <text x="587.8" y="64.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">1.00</text>
+  <text x="545.8" y="364" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">S3 1-Hop</text>
+  <rect x="629.5" y="68.0" width="24.0" height="276.0" rx="2" fill="#93c5fd"/>
+  <text x="641.5" y="64.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">1.00</text>
+  <rect x="657.5" y="123.2" width="24.0" height="220.8" rx="2" fill="#3b82f6"/>
+  <text x="669.5" y="119.2" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.80</text>
+  <rect x="685.5" y="95.6" width="24.0" height="248.4" rx="2" fill="#1d4ed8"/>
+  <text x="697.5" y="91.6" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.90</text>
+  <rect x="713.5" y="68.0" width="24.0" height="276.0" rx="2" fill="#0f766e"/>
+  <text x="725.5" y="64.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">1.00</text>
+  <text x="683.5" y="364" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">S4 2-Hop</text>
+  <rect x="767.2" y="68.0" width="24.0" height="276.0" rx="2" fill="#93c5fd"/>
+  <text x="779.2" y="64.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">1.00</text>
+  <rect x="795.2" y="123.2" width="24.0" height="220.8" rx="2" fill="#3b82f6"/>
+  <text x="807.2" y="119.2" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.80</text>
+  <rect x="823.2" y="95.6" width="24.0" height="248.4" rx="2" fill="#1d4ed8"/>
+  <text x="835.2" y="91.6" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">0.90</text>
+  <rect x="851.2" y="68.0" width="24.0" height="276.0" rx="2" fill="#0f766e"/>
+  <text x="863.2" y="64.0" text-anchor="middle" font-size="10" font-weight="600" fill="#1e293b">1.00</text>
+  <text x="821.2" y="364" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">S5 Full</text>
+  <text x="18" y="210" transform="rotate(-90 18 210)" text-anchor="middle" font-size="12" fill="#334155">Hit Rate (0.00 - 1.00)</text>
+</svg>

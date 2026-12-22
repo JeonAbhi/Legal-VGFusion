@@ -1,0 +1,13 @@
+.env
+venv/
+__pycache__/
+*.pyc
+volumes/
+data/raw/*
+!data/raw/.gitkeep
+data/raw_expanded/*
+!data/raw_expanded/.gitkeep
+data/cache/
+*.db
+.freebuff/
+milvus.log

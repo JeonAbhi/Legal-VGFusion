@@ -1,0 +1,32 @@
+[
+ {
+  "overruling": "us_372_0335-01",
+  "overruled": "us_316_0455-01",
+  "note": "Gideon v. Wainwright overruled Betts v. Brady",
+  "verified": false
+ },
+ {
+  "overruling": "us_539_0558-01",
+  "overruled": "us_478_0186-01",
+  "note": "Lawrence v. Texas overruled Bowers v. Hardwick",
+  "verified": false
+ },
+ {
+  "overruling": "us_558_0310-01",
+  "overruled": "us_494_0652-01",
+  "note": "Citizens United v. FEC overruled Austin v. Michigan Chamber of Commerce",
+  "verified": false
+ },
+ {
+  "overruling": "us_367_0643-01",
+  "overruled": "us_338_0025-01",
+  "note": "Mapp v. Ohio overruled Wolf v. Colorado (exclusionary rule, as applied to states)",
+  "verified": false
+ },
+ {
+  "overruling": "us_347_0483-01",
+  "overruled": "us_163_0537-01",
+  "note": "Brown v. Board of Education repudiated Plessy v. Ferguson in public education",
+  "verified": false
+ }
+]
