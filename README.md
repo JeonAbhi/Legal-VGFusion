@@ -10,6 +10,7 @@ legal-vgfusion/
 ├── requirements.txt                # pymilvus, google-genai, numpy, dotenv, tqdm, tenacity
 ├── docs/
 │   ├── RESULTS_AND_LIMITATIONS.md  # observed numbers, diagnostics, pending runs, limitations
+│   ├── charts/                     # captures of evaluation metric graphs
 │   └── screenshots/                # headless browser captures of graph_viz.html
 ├── data/
 │   ├── raw/                        # 90 CAP case texts + _graph.json (222 citation edges)
